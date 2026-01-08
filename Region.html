@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Document</title>
+    <style>
+        #card{
+            margin: 5px;
+            border: 2px solid black;
+            padding: 5px 10px;
+        }
+    </style>
+</head>
+<body>
+    <h1 align="center">API Testing</h1>
+    <button onclick="fetching()">Click here to get all country information</button><br><br>
+    <div id="res"></div>
+
+    <script>
+        async function fetching() {
+            const result = document.getElementById("res")
+            try {
+                let res = await fetch(`https://restcountries.com/v3.1/all?fields=name,capital,region,population,subregion,flags`);
+
+                if (!res.ok) {
+                    throw new Error("HTTP Error: " + res.status);
+                }
+
+                const data = await res.json(); 
+                data.forEach(country => {
+                  result.innerHTML += `
+                    <div id="card"
+                    <h2><b>Country Name : </b>${country.name.common}</h2>
+                    <p><b>Continent : </b>${country.region}</p>
+                    <p><b>Population : </b>${country.population}</p>
+                    <p><b>Sub Region : </b>${country.subregion}</p>
+                    <img src=${country.flags.svg} width="50px">
+                    </div>
+                `}); 
+            } catch (error) {
+               result.innerHTML += `
+               <div id="card"
+               <p>Error while fetching: ${error.message}</p>
+               </div>
+               `;
+            }
+        }
+    </script>
+</body>
+</html>
