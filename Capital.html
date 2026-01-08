@@ -12,16 +12,16 @@
 </head>
 <body>
     <h1 align="center">API Testing</h1>
-    <input type="text" name="country" id="country"><br><br>
+    <input type="text" name="capital" id="capital"><br><br>
     <button onclick="fetching()">Click here to get the information</button><br><br>
     <div id="res"></div>
 
     <script>
         async function fetching() {
-            let countryname = document.getElementById("country").value;
+            let capital = document.getElementById("capital").value;
             const result = document.getElementById("res")
             try {
-                let res = await fetch(`https://restcountries.com/v3.1/capital/${countryname}`);
+                let res = await fetch(`https://restcountries.com/v3.1/capital/${capital}`);
 
                 if (!res.ok) {
                     throw new Error("HTTP Error: " + res.status);
